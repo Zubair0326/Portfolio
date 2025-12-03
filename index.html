@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zubair Patel — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#94a3b8; --accent:#00FFC6; --glass: rgba(255,255,255,0.03);
+    }
+    [data-theme="light"]{ --bg:#f7fafc; --card:#ffffff; --muted:#475569; --accent:#0066ff; --glass: rgba(15,23,42,0.04); color: #0b1220 }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto; background:var(--bg); color:inherit; scroll-behavior:smooth}
+
+    /* NAV */
+    .nav{position:fixed;left:0;right:0;top:18px;display:flex;justify-content:space-between;align-items:center;padding:10px 28px;z-index:40}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7af7d4);display:flex;align-items:center;justify-content:center;font-weight:800;color:#082;box-shadow:0 6px 24px rgba(0,0,0,0.35)}
+    .navlinks{display:flex;gap:18px;align-items:center}
+    .navlinks a{color:var(--muted);text-decoration:none;font-weight:600}
+    .navlinks a.active{color:var(--accent)}
+    .cta{background:var(--accent);color:#001;border-radius:10px;padding:8px 12px;font-weight:700;border:none;cursor:pointer}
+
+    /* Header / Hero */
+    header{min-height:100vh;display:grid;place-items:center;padding:6rem 6vw 4rem 6vw}
+    .hero{display:grid;grid-template-columns: 360px 1fr;gap:48px;align-items:center;width:100%;max-width:1200px}
+    .avatar{width:320px;height:320px;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px rgba(194, 178, 178, 0.45);border:1px solid var(--glass)}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .intro h1{font-size:clamp(28px,4vw,44px);margin:0 0 12px}
+    .intro p{color:var(--muted);line-height:1.6}
+    .actions{margin-top:20px;display:flex;gap:12px}
+
+    /* Section styles */
+    section{padding:80px 6vw}
+    .container{max-width:1100px;margin:0 auto}
+    h2.section-title{text-align:center;font-size:28px;margin-bottom:32px}
+
+    /* Projects grid */
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+    .card{background:var(--card);padding:18px;border-radius:14px;border:1px solid var(--glass);box-shadow:0 10px 30px rgba(2,6,23,0.6);transition:transform .35s,box-shadow .35s}
+    .card:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(0,0,0,0.6)}
+    .card .thumb{height:140px;border-radius:10px;overflow:hidden;margin-bottom:12px;background:linear-gradient(120deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01))}
+    .card h3{margin:0 0 8px}
+    .card p{color:var(--muted);font-size:14px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:var(--glass);color:var(--muted)}
+    .card .links{display:flex;gap:10px;margin-top:12px}
+    .link-btn{padding:8px 10px;border-radius:8px;background:transparent;border:1px solid var(--glass);cursor:pointer}
+
+    /* Skills */
+    .skills{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+    .skill-pill{padding:10px 14px;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:1px solid var(--glass);font-weight:600}
+
+    /* Achievements timeline */
+    .timeline{display:grid;gap:18px}
+    .timeline-item{display:flex;gap:14px;align-items:flex-start}
+    .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);margin-top:6px}
+
+    /* Contact form */
+    form{max-width:720px;margin:0 auto;display:grid;gap:12px}
+    input,textarea,select{padding:12px;border-radius:10px;border:1px solid var(--glass);background:transparent;color:inherit}
+    button.submit{padding:12px;border-radius:10px;border:none;background:var(--accent);font-weight:700;cursor:pointer}
+
+    /* Footer */
+    footer{padding:40px 6vw;background:transparent;text-align:center;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;justify-items:center;text-align:center}
+      .avatar{width:260px;height:260px}
+    }
+
+    /* small touches */
+    .ribbon{position:fixed;right:20px;bottom:20px;background:linear-gradient(90deg,var(--accent),#7af7d4);padding:10px 14px;border-radius:999px;color:#001;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,0.3);cursor:pointer}
+
+  </style>
+</head>
+<body>
+  <nav class="nav" role="navigation">
+    <div class="brand">
+      <div class="logo">ZP</div>
+      <div>
+        <div style="font-weight:700">Zubair Patel</div>
+        <div style="font-size:12px;color:var(--muted)">Flutter & Web Developer</div>
+      </div>
+    </div>
+
+    <div class="navlinks" id="navlinks">
+      <a href="#/" data-link="home" class="active">Home</a>
+      <a href="#/projects" data-link="projects">Projects</a>
+      <a href="#/skills" data-link="skills">Skills</a>
+      <a href="#/achievements" data-link="achievements">Achievements</a>
+      <a href="#/contact" data-link="contact">Contact</a>
+      <button id="themeToggle" title="Toggle theme" style="margin-left:8px;padding:8px;border-radius:8px;border:1px solid var(--glass);background:transparent;cursor:pointer">🌙</button>
+    </div>
+  </nav>
+
+  <!-- Hero / acts as landing page -->
+  <header id="home">
+    <div class="hero container">
+      <div class="avatar card" id="avatar">
+        <img src="images/Zubair.jpeg" alt="Zubair Patel" />
+      </div>
+      <div class="intro">
+        <h1>Hi — I'm <span style="color:var(--accent)">Zubair</span><br/><span style="font-weight:500">I build delightful apps & interfaces.</span></h1>
+        <p>I am a developer specialising in Flutter, web technologies, and lightweight ML for mobile. I love clean UI, smooth animations and shipping features that users enjoy.</p>
+
+        <div class="actions">
+          <a class="cta" href="#/projects">See Projects</a>
+          <button class="link-btn" id="downloadResume">Download Resume</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Projects ("multi-page" section) -->
+  <section id="projects" class="page" data-title="Projects">
+    <div class="container">
+      <h2 class="section-title">Selected Projects</h2>
+      <div style="text-align:center;margin-bottom:20px;color:var(--muted)">Projects are loaded from a small JSON so you can add/update them quickly.</div>
+
+      <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="page">
+    <div class="container">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills" id="skillsWrap"></div>
+
+      <h2 style="margin-top:40px;text-align:center">Achievements</h2>
+      <div class="timeline" style="margin-top:18px">
+        <div class="timeline-item card">
+          <div style="flex:1">
+            <div style="font-weight:700">Runner's Up at State Level Project Competition</div>
+            <div style="color:var(--muted);font-size:13px">Build a Mumbai Dabbawala Solution that made as Runner up</div>
+          </div>
+          <div class="dot"></div>
+        </div>
+        <div class="timeline-item card">
+          <div style="flex:1">
+            <div style="font-weight:700">Domain Winner — L.O.C 7.O Hackathon (Web/App)</div>
+            <div style="color:var(--muted);font-size:13px">Top 5 and winner in web/app category — built police digital transformation feature set.</div>
+          </div>
+          <div class="dot"></div>
+        </div>
+        <div class="timeline-item card">
+          <div style="flex:1">
+            <div style="font-weight:700">Building Final-year project: Hear2See</div>
+            <div style="color:var(--muted);font-size:13px">AI-powered assistive sound assistant for the deaf (TensorFlow Lite + Flutter).</div>
+          </div>
+          <div class="dot"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="page">
+    <div class="container">
+      <h2 class="section-title">Contact Me</h2>
+      <form id="contactForm">
+        <input type="text" name="name" id="name" placeholder="Your name" required />
+        <input type="email" name="email" id="email" placeholder="Your email" required />
+        <input type="text" name="subject" id="subject" placeholder="Subject" />
+        <textarea name="message" id="message" rows="6" placeholder="Message" required></textarea>
+        <div style="display:flex;gap:12px">
+          <button type="submit" class="submit">Send Message</button>
+          <button type="button" id="clearForm" class="link-btn">Clear</button>
+        </div>
+        <div id="formStatus" style="color:var(--muted);margin-top:8px"></div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">Made with ❤️ • Zubair Patel — © <span id="year"></span></div>
+  </footer>
+
+  <div class="ribbon" id="scrollTop">Top</div>
+
+  <!-- External libs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" integrity="" crossorigin="anonymous"></script>
+
+  <script>
+    /***********************
+     * Client-side "multi-page" routing (hash-based)
+     ***********************/
+    const routes = {
+      '': 'home',
+      '/': 'home',
+      '/projects': 'projects',
+      '/skills': 'skills',
+      '/achievements': 'skills',
+      '/contact': 'contact'
+    }
+
+    function setActiveLink(name){
+      document.querySelectorAll('.navlinks a').forEach(a=>a.classList.toggle('active', a.dataset.link===name));
+    }
+
+    function showPage(name){
+      // smooth reveal with GSAP
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(p=>p.style.display='none');
+      if(name==='home') document.getElementById('home').scrollIntoView({behavior:'smooth'});
+      else {
+        const el = document.getElementById(name);
+        el.style.display='block';
+        el.scrollIntoView({behavior:'smooth'});
+        gsap.from(el, {y:40,opacity:0,duration:0.6,ease:'power3.out'});
+      }
+      setActiveLink(name);
+    }
+
+    function router(){
+      const hash = location.hash.replace('#','') || '/';
+      const route = routes[hash] || routes['/'];
+      showPage(route);
+    }
+
+    window.addEventListener('hashchange',router);
+    window.addEventListener('load',()=>{router(); init();});
+
+    /* Nav link click -> update hash */
+    document.querySelectorAll('.navlinks a').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        // let hash handle navigation
+      });
+    });
+
+    /***********************
+     * Theme toggle
+     ***********************/
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    function applyTheme(t){
+      if(t==='light') root.setAttribute('data-theme','light');
+      else root.removeAttribute('data-theme');
+      localStorage.setItem('theme',t);
+      themeToggle.textContent = t==='light' ? '☀️' : '🌙';
+    }
+    themeToggle.addEventListener('click',()=>{
+      const current = localStorage.getItem('theme') || 'dark';
+      applyTheme(current==='dark' ? 'light' : 'dark');
+    });
+    // init theme
+    (function(){ const t = localStorage.getItem('theme')||'dark'; applyTheme(t); }())
+
+    /***********************
+     * Projects loaded from JSON
+     ***********************/
+    const projects = [
+      {
+        id:1, title:'Mumbai Dabbawala App (Flutter)',
+        desc:'A hyperlocal app connecting Mumbai dabbawalas and customers — hires, analytics, chat and admin payouts.',
+        img:'images/dabbawala.jpg',
+        tags:['Flutter','Dart','Node.js'],
+        github:'https://github.com/vedu3241/project_dabbawala'
+      },
+      {
+        id:2, title:'Hear2See — AI Powered Sound Assistant for Deaf',
+        desc:'On-device audio classification (TensorFlow Lite) to help deaf users detect alarms and alerts with visual cues.',
+        img:'images/deaf.jpg',
+        tags:['Flutter','TensorFlow Lite','ML'],
+        github:'#'
+      },
+      {
+        id:3, title:'Samrt Expense Manager',
+        desc:'A marketplace for local skills & time with scheduling, payments and discovery.',
+        img:'images/debt.jpg',
+        tags:['Flutter','Node.js','UX'],
+        github:'https://github.com/Zubair0326/SmartExpenseManager'
+      },
+      {
+        id:4, title:'Mentor Mentee Management',
+        desc:'A platform  for teachers to handle or the paper work digitally from student meeting records to project records efficiently',
+        img:'images/mentor.jpg',
+        tags:['React.js','Node.js','MongoDB','Express.js'],
+        github:'https://github.com/Zubair0326/MentorMentee'
+      }
+    ];
+
+    function renderProjects(){
+      const grid = document.getElementById('projectsGrid');
+      grid.innerHTML='';
+      projects.forEach(p=>{
+        const card = document.createElement('div'); card.className='card';
+        card.innerHTML = `
+          <div class="thumb"><img src="${p.img}" alt="${p.title}" style="width:100%;height:100%;object-fit:cover;display:block"/></div>
+          <h3>${p.title}</h3>
+          <p>${p.desc}</p>
+          <div class="tags">${p.tags.map(t=>`<div class="tag">${t}</div>`).join('')}</div>
+          <div class="links">
+            <button class="link-btn" onclick="window.open('${p.github}','_blank')">Live / Git</button>
+            <button class="link-btn" onclick="showProject(${p.id})">Preview</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function showProject(id){
+      const p = projects.find(x=>x.id===id);
+      if(!p) return;
+      // simple modal
+      const modal = document.createElement('div');
+      modal.style.cssText='position:fixed;inset:0;background:rgba(2,6,23,0.7);display:grid;place-items:center;z-index:200';
+      modal.innerHTML = `
+        <div style="max-width:900px;width:94%;background:var(--card);padding:18px;border-radius:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <h3 style="margin:0">${p.title}</h3>
+            <button style="padding:8px;border-radius:8px" id="closeModal">Close</button>
+          </div>
+          <div style="height:380px;border-radius:10px;overflow:hidden;margin-bottom:12px"><img src="${p.img}" style="width:100%;height:100%;object-fit:cover"/></div>
+          <p style="color:var(--muted)">${p.desc}</p>
+          <div style="margin-top:12px"><strong>Tech:</strong> ${p.tags.join(', ')}</div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      document.getElementById('closeModal').addEventListener('click',()=>modal.remove());
+    }
+
+    /***********************
+     * Skills render
+     ***********************/
+    const skills = ['Flutter','Dart','Kotlin','HTML','CSS','JavaScript','Node.js','Supabase','TensorFlow Lite','Python','Hive','C++'];
+    function renderSkills(){
+      const wrap = document.getElementById('skillsWrap');
+      skills.forEach(s=>{const el=document.createElement('div');el.className='skill-pill';el.textContent=s;wrap.appendChild(el)});
+    }
+
+    /***********************
+     * Contact form (EmailJS) — replace the user ID & template ids with your values.
+     ***********************/
+    // We'll use fetch to call EmailJS REST API as an example. You can also use emailjs sdk.
+    document.getElementById('contactForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const statusEl = document.getElementById('formStatus');
+      statusEl.textContent = 'Sending...';
+
+      const payload = {
+        service_id: 'YOUR_SERVICE_ID', // replace
+        template_id: 'YOUR_TEMPLATE_ID', // replace
+        user_id: 'YOUR_EMAILJS_USER_ID', // replace
+        template_params: {
+          'from_name': document.getElementById('name').value,
+          'from_email': document.getElementById('email').value,
+          'subject': document.getElementById('subject').value,
+          'message': document.getElementById('message').value
+        }
+      };
+
+      try{
+        const res = await fetch('https://api.emailjs.com/api/v1.0/email/send',{
+          method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)
+        });
+        if(res.ok){ statusEl.textContent = 'Message sent — I will reply soon!'; e.target.reset(); }
+        else { statusEl.textContent = 'Failed to send message. Check console for details.'; console.error(await res.text()); }
+      }catch(err){ statusEl.textContent = 'Network error. Try again later.'; console.error(err); }
+    });
+
+    document.getElementById('clearForm').addEventListener('click',()=>document.getElementById('contactForm').reset())
+
+    /***********************
+     * Small UX helpers
+     ***********************/
+    document.getElementById('scrollTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+    document.getElementById('downloadResume').addEventListener('click',()=>{
+      // placeholder behaviour: replace with your resume link
+      window.open('resume.pdf','_blank');
+    });
+
+    // set copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /***********************
+     * Initialisation
+     ***********************/
+    function init(){
+      renderProjects();
+      renderSkills();
+      // small hero animation
+      gsap.from('.avatar', {y:-20,opacity:0,duration:1.2,ease:'elastic.out(1,0.6)'});
+      gsap.from('.intro h1', {y:20,opacity:0,duration:.8,delay:.2});
+      gsap.from('.intro p', {opacity:0,duration:.8,delay:.4});
+
+      // intersection observer for nav highlight based on scroll
+      const sections = ['home','projects','skills','contact'];
+      const obs = new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{ if(entry.isIntersecting){ const id = entry.target.id; setActiveLink(id==='home' ? 'home' : id); } });
+      },{threshold:0.4});
+      sections.forEach(s=>{ const el=document.getElementById(s); if(el) obs.observe(el); });
+    }
+  </script>
+
+  <!-- NOTES:
+    - To make EmailJS work: create an account on EmailJS (https://www.emailjs.com/), create a service & template, then replace YOUR_SERVICE_ID, YOUR_TEMPLATE_ID and YOUR_EMAILJS_USER_ID above.
+    - Replace "your-image.jpg" with your real photo and resume.pdf with your resume file.
+    - You can expand the `projects` array or fetch it from a JSON file or CMS.
+    - This single file uses hash-based routing to act like a multi-page site while staying a single deployable HTML file.
+  -->
+</body>
+</html>
